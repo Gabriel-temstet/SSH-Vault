@@ -30,6 +30,3 @@ sur tag `v*` ou lancement manuel. Un binaire se compile sur son propre OS/archit
 
 ## Tests
     python tests/e2e.py   # faux serveur SSH : session, TOFU, MITM, chiffrement, altération, changement de mot de passe
-
-## Pistes suivantes
-SFTP / transfert de fichiers, redirections de ports, fenêtre native (pywebview), import PuTTY/MobaXterm.
