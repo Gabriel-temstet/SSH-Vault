@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSHVault</title>
+<link rel="stylesheet" href="/static/vendor/xterm.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<section id="lockscreen" hidden>
+  <div class="card">
+    <h1>🔐 SSHVault</h1>
+    <p id="lock-msg"></p>
+    <input id="pw" type="password" placeholder="Mot de passe maître" autocomplete="off">
+    <input id="pw2" type="password" placeholder="Confirmer le mot de passe" autocomplete="off" hidden>
+    <button id="lock-btn" class="primary">Déverrouiller</button>
+    <p id="lock-err" class="error"></p>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <aside>
+    <div class="side-top">
+      <input id="search" type="search" placeholder="Rechercher…">
+      <button id="add" title="Nouvel hôte">＋</button>
+    </div>
+    <div id="hostlist"></div>
+    <div class="side-bottom">
+      <button id="btn-pw">Mot de passe maître</button>
+      <a id="btn-backup" href="#">Sauvegarde chiffrée</a>
+      <button id="btn-lock">🔒 Verrouiller</button>
+      <button id="btn-quit">Quitter</button>
+    </div>
+  </aside>
+  <main>
+    <div id="tabbar"></div>
+    <div id="panes"><div id="empty">Double-cliquez sur un hôte pour ouvrir une session.</div></div>
+  </main>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog" id="hostform">
+    <h2 id="dlg-title">Hôte</h2>
+    <div class="grid">
+      <label>Nom<input name="name"></label>
+      <label>Groupe<input name="group" placeholder="ex. Production"></label>
+      <label>Hôte / IP<input name="host" required></label>
+      <label>Port<input name="port" type="number" value="22" min="1" max="65535"></label>
+      <label>Utilisateur<input name="user" required></label>
+      <label>Authentification
+        <select name="auth"><option value="password">Mot de passe</option><option value="key">Clé privée</option><option value="agent">Agent SSH</option></select>
+      </label>
+    </div>
+    <label class="a-password">Mot de passe<input name="password" type="password" autocomplete="new-password"></label>
+    <label class="a-key">Clé privée (PEM / OpenSSH)<textarea name="key" rows="4" spellcheck="false"></textarea></label>
+    <label class="a-key">Passphrase de la clé<input name="passphrase" type="password" autocomplete="new-password"></label>
+    <label>Rebond (ProxyJump)<select name="jump"></select></label>
+    <label>Commande au démarrage<input name="startup" placeholder="ex. cd /var/log"></label>
+    <label>Notes<textarea name="notes" rows="2"></textarea></label>
+    <p id="secret-hint" class="hint"></p>
+    <p id="dlg-err" class="error"></p>
+    <div class="actions">
+      <button type="button" id="dlg-delete" class="danger">Supprimer</button>
+      <button type="button" id="dlg-forget">Oublier l'empreinte</button>
+      <span class="spacer"></span>
+      <button type="button" id="dlg-cancel">Annuler</button>
+      <button type="submit" class="primary">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/static/vendor/xterm.js"></script>
+<script src="/static/vendor/addon-fit.js"></script>
+<script src="/static/vendor/addon-web-links.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
